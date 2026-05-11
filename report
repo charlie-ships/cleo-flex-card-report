@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleo Flex Card Design Research — Cumulative Analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0D0D0F;
+    --surface: #161619;
+    --surface2: #1E1E23;
+    --border: #2A2A32;
+    --text: #F0F0F5;
+    --muted: #8A8A9A;
+    --gradient-col: #C97B3E;
+    --gradient-light: #E89F5E;
+    --dims-col: #5B8BD4;
+    --dims-light: #7BAAE8;
+    --accent: #00C9A0;
+    --warn: #E86B5F;
+    --label-size: 12px;
+    --body-size: 15px;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--body-size);
+    line-height: 1.6;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: linear-gradient(135deg, #0D0D0F 0%, #161625 60%, #0D1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,139,212,0.08) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 200px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,123,62,0.07) 0%, transparent 70%);
+  }
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 640px;
+  }
+  .cover-subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cover-meta-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cover-meta-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Legend chips ── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .legend-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 980px; margin: 0 auto; padding: 0 40px; }
+  .section { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .section-intro {
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 680px;
+    font-size: 14px;
+  }
+
+  /* ── Key findings ── */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .finding-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .finding-number {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .finding-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .finding-card.accent .finding-number { color: var(--accent); }
+  .finding-card.warm .finding-number { color: var(--gradient-col); }
+  .finding-card.cool .finding-number { color: var(--dims-col); }
+
+  .summary-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    line-height: 1.75;
+  }
+  .summary-body p + p { margin-top: 14px; }
+
+  /* ── Method ── */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .method-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .method-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .method-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+  .method-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .method-stat {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .method-stat:last-child { border-bottom: none; }
+  .method-stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding-top: 1px;
+    line-height: 1.5;
+  }
+  .method-stat-value {
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* ── Charts ── */
+  .chart-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .chart-container { position: relative; }
+
+  /* ── Two-col layout ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* ── Insight box ── */
+  .insight {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #D0D0E0;
+  }
+  .insight strong { color: var(--text); }
+
+  /* ── Slider section ── */
+  .slider-chart {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+  }
+  .slider-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 130px;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-pole-left { text-align: right; font-size: 13px; color: var(--muted); }
+  .slider-pole-right { text-align: left; font-size: 13px; color: var(--muted); }
+  .slider-track-wrap { position: relative; }
+  .slider-track {
+    position: relative;
+    height: 44px;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  /* tick marks */
+  .slider-ticks {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 0 2px;
+    pointer-events: none;
+  }
+  .slider-tick {
+    width: 1px;
+    background: rgba(255,255,255,0.05);
+    height: 100%;
+  }
+  /* midpoint */
+  .slider-mid {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(255,255,255,0.12);
+  }
+  .slider-mid::after {
+    content: '4';
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .slider-markers {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+  }
+  .slider-marker {
+    position: absolute;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    border: 2px solid var(--bg);
+    cursor: default;
+  }
+  .slider-marker.gradient { background: var(--gradient-col); }
+  .slider-marker.dims { background: var(--dims-col); }
+  .slider-label {
+    position: absolute;
+    font-size: 11px;
+    font-weight: 700;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .slider-label.gradient {
+    color: var(--gradient-col);
+    top: -20px;
+  }
+  .slider-label.dims {
+    color: var(--dims-col);
+    bottom: -20px;
+  }
+  .slider-axis {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+    margin-top: 4px;
+    font-size: 10px;
+    color: rgba(138,138,154,0.5);
+  }
+
+  /* ── Theme bars ── */
+  .theme-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .theme-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 12px 12px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .theme-table th:last-child, .theme-table td:last-child { text-align: right; }
+  .theme-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .theme-table tr:last-child td { border-bottom: none; }
+  .theme-pct { font-weight: 600; font-size: 13px; }
+  .theme-bar-wrap {
+    width: 180px;
+  }
+  .theme-bar-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .theme-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .theme-bar-fill.gradient { background: var(--gradient-col); }
+  .theme-bar-fill.dims { background: var(--dims-col); }
+  .theme-name { font-weight: 500; }
+  .theme-example {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* ── Variant tags ── */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .tag.gradient { background: rgba(201,123,62,0.15); color: var(--gradient-col); border: 1px solid rgba(201,123,62,0.3); }
+  .tag.dims { background: rgba(91,139,212,0.15); color: var(--dims-col); border: 1px solid rgba(91,139,212,0.3); }
+
+  /* ── Text narrative ── */
+  .narrative {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #C8C8D8;
+    margin-top: 20px;
+  }
+  .narrative p + p { margin-top: 14px; }
+
+  /* ── Back preference row ── */
+  .pref-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pref-row:last-child { border-bottom: none; }
+  .pref-source { width: 100px; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .pref-bars {
+    flex: 1;
+    display: flex;
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    gap: 2px;
+  }
+  .pref-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: width 0.3s;
+  }
+  .pref-bar.gradient { background: var(--gradient-col); color: #fff; }
+  .pref-bar.dims { background: var(--dims-col); color: #fff; }
+  .pref-bar.nopr { background: var(--surface2); color: var(--muted); }
+  .pref-n { font-size: 12px; color: var(--muted); width: 70px; text-align: right; }
+
+  /* ── Appeal comparison ── */
+  .appeal-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .appeal-label { width: 100px; font-size: 13px; font-weight: 600; }
+  .appeal-track {
+    flex: 1;
+    height: 32px;
+    background: var(--surface2);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .appeal-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+  }
+  .appeal-fill.gradient { background: linear-gradient(90deg, #B8662E, #D4913D); }
+  .appeal-fill.dims { background: linear-gradient(90deg, #4A7BC4, #6A9BE4); }
+  .appeal-score { width: 70px; font-size: 14px; font-weight: 700; text-align: right; }
+
+  /* ── Footer ── */
+  .report-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 680px) {
+    .cover { padding: 40px 24px; }
+    .container { padding: 0 20px; }
+    .findings-grid { grid-template-columns: 1fr 1fr; }
+    .method-grid, .two-col { grid-template-columns: 1fr; }
+    .cover h1 { font-size: 28px; }
+    .slider-row { grid-template-columns: 80px 1fr 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     COVER
+═══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-eyebrow">User Research · Cleo EWA/Credit</div>
+    <h1>Cleo Flex Card Design Research</h1>
+    <div class="cover-subtitle">Cumulative analysis across Ballpark and Qualtrics surveys, testing two physical card design variants with US audiences.</div>
+
+    <div class="legend">
+      <div class="legend-chip"><div class="legend-dot" style="background:var(--gradient-col)"></div> Gradient</div>
+      <div class="legend-chip"><div class="legend-dot" style="background:var(--dims-col)"></div> Dimensions</div>
+    </div>
+
+    <div class="cover-meta" style="margin-top:36px;">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Total respondents</span>
+        <span class="cover-meta-value">644</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Fieldwork</span>
+        <span class="cover-meta-value">May 2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Geography</span>
+        <span class="cover-meta-value">United States</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Methods</span>
+        <span class="cover-meta-value">Ballpark + Qualtrics</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 1: KEY FINDINGS
+═══════════════════════════════════════════════ -->
+<div class="container">
+<div class="section">
+  <div class="section-eyebrow">01 — Key Findings</div>
+  <div class="section-title">The headline</div>
+  <div class="section-intro">What the data says, distilled.</div>
+
+  <div class="findings-grid">
+    <div class="finding-card cool">
+      <div class="finding-number">63%</div>
+      <div class="finding-label">of Qualtrics respondents (n=602) preferred <strong>Dimensions</strong> over Gradient in a head-to-head choice</div>
+    </div>
+    <div class="finding-card warm">
+      <div class="finding-number">53%</div>
+      <div class="finding-label">of Ballpark respondents (n=42) with a stated preference also chose <strong>Dimensions</strong>, though the gap was much narrower</div>
+    </div>
+    <div class="finding-card accent">
+      <div class="finding-number">4.68</div>
+      <div class="finding-label">out of 7 — mean appeal score for <strong>Dimensions</strong> vs 4.45 for Gradient (Ballpark). Both perform above the midpoint.</div>
+    </div>
+  </div>
+
+  <div class="summary-body">
+    <p>Across both studies, <strong>Dimensions is the stronger performer</strong> — it wins on stated preference in every data source, and carries a marginally higher appeal score. The preference signal is strongest in the Qualtrics study (63:37), where the larger sample provides more statistical confidence. In Ballpark, the gap narrows (53:47 among those with a preference, with 12% expressing no preference), but the direction is consistent.</p>
+    <p>Both designs perform in broadly similar territory on perception: both read as <strong>modern, serious, and slightly luxury</strong>. The clearest differentiator is expressiveness — Gradient is perceived as more subtle and understated (3.1/7 on the Subtle–Bold scale), while Dimensions is seen as distinctly bolder (4.9/7). This distinction is driving preference for Dimensions among those who want a card that makes a visual statement, while Gradient appeals to those who prize simplicity and cleanliness.</p>
+    <p>Projective archetypes are strikingly similar across both variants, with the dominant persona being an <strong>everyday working person</strong> (~57–58%) followed by a professional or business user (~15–16%). Neither design skews to an extreme demographic. Initial reactions are dominated by neutrality for both cards — the opportunity here is in the depth of positive reactions once attention is engaged.</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 2: METHOD
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-eyebrow">02 — Method</div>
+  <div class="section-title">How the research was run</div>
+  <div class="section-intro">Two complementary methods were deployed in parallel — a small-sample qualitative-first study via Ballpark, and a large-scale quantitative preference study via Qualtrics.</div>
+
+  <div class="method-grid">
+    <div class="method-card">
+      <div class="method-card-header">
+        <div class="method-badge">Ballpark</div>
+        <h3>Qualitative depth</h3>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Sample</span>
+        <span class="method-stat-value">n = 42</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Format</span>
+        <span class="method-stat-value">Monadic sequential</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Stimulus</span>
+        <span class="method-stat-value">Both cards shown; order counterbalanced across two arms</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Used for</span>
+        <span class="method-stat-value">Open-ended verbatims and perception slider ratings</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Audience</span>
+        <span class="method-stat-value">US · 18–50 · mixed gender · income &lt;$70k</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Duration</span>
+        <span class="method-stat-value">~15 min</span>
+      </div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-header">
+        <div class="method-badge">Qualtrics</div>
+        <h3>Preference at scale</h3>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Sample</span>
+        <span class="method-stat-value">n = 602</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Format</span>
+        <span class="method-stat-value">Unmoderated survey</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Stimulus</span>
+        <span class="method-stat-value">Both cards presented; open-ended + head-to-head choice</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Used for</span>
+        <span class="method-stat-value">Preference signal, T2B appeal, thematic coding at scale</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Audience</span>
+        <span class="method-stat-value">US · 18–50 · mixed gender · income &lt;$70k</span>
+      </div>
+      <div class="method-stat">
+        <span class="method-stat-label">Duration</span>
+        <span class="method-stat-value">~10 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>How to read the two studies together:</strong> Ballpark gives us the richest qualitative texture — what people actually say unprompted, in their own words. Qualtrics gives us the statistically robust preference signal. Where both agree, confidence is high. Where they diverge (as in the size of the preference gap), Qualtrics carries more weight on direction while Ballpark illuminates the nuance behind the numbers.
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 3: PREFERENCE & APPEAL
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-eyebrow">03 — Overall Preference & Appeal</div>
+  <div class="section-title">Which card do people prefer?</div>
+  <div class="section-intro">Head-to-head preference across both studies, and overall appeal scores from Ballpark.</div>
+
+  <!-- Preference bars -->
+  <div class="chart-wrap">
+    <div class="chart-title">Head-to-head preference by study</div>
+
+    <div class="pref-row">
+      <div class="pref-source">Qualtrics<br><span style="font-size:11px;color:var(--muted)">n=602</span></div>
+      <div class="pref-bars">
+        <div class="pref-bar gradient" style="width:36.5%">36.5%</div>
+        <div class="pref-bar dims" style="width:63.5%">63.5%</div>
+      </div>
+      <div class="pref-n">220 vs 382</div>
+    </div>
+
+    <div class="pref-row">
+      <div class="pref-source">Ballpark<br><span style="font-size:11px;color:var(--muted)">n=36 stated</span></div>
+      <div class="pref-bars">
+        <div class="pref-bar gradient" style="width:47.2%">47.2%</div>
+        <div class="pref-bar dims" style="width:52.8%">52.8%</div>
+      </div>
+      <div class="pref-n">17 vs 19</div>
+    </div>
+
+    <div class="pref-row">
+      <div class="pref-source" style="color:var(--text);font-weight:700">Combined<br><span style="font-size:11px;color:var(--muted)">n=638</span></div>
+      <div class="pref-bars">
+        <div class="pref-bar gradient" style="width:37.1%">37.1%</div>
+        <div class="pref-bar dims" style="width:62.9%">62.9%</div>
+      </div>
+      <div class="pref-n">237 vs 401</div>
+    </div>
+
+    <div style="display:flex;gap:20px;margin-top:20px;flex-wrap:wrap;">
+      <div class="legend-chip"><div class="legend-dot" style="background:var(--gradient-col)"></div> Gradient</div>
+      <div class="legend-chip"><div class="legend-dot" style="background:var(--dims-col)"></div> Dimensions</div>
+      <div style="font-size:12px;color:var(--muted);margin-left:auto;">Ballpark excludes 5 'No Preference' responses (12% of sample)</div>
+    </div>
+  </div>
+
+  <!-- Appeal scores -->
+  <div class="chart-wrap">
+    <div class="chart-title">Top 2 Box (T2B) appeal — Qualtrics (n=602, scale 1–7)</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:20px;">T2B = % scoring 6 or 7 out of 7 &nbsp;·&nbsp; T3B = % scoring 5, 6 or 7</div>
+
+    <!-- T2B summary row -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:20px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;"><span class="tag gradient">Gradient</span></div>
+        <div style="display:flex;gap:24px;align-items:flex-end;">
+          <div>
+            <div style="font-size:34px;font-weight:800;color:var(--gradient-col);line-height:1;">31%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">T2B (6–7)</div>
+          </div>
+          <div>
+            <div style="font-size:22px;font-weight:700;color:rgba(201,123,62,0.65);line-height:1;">56%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">T3B (5–7)</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:20px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;"><span class="tag dims">Dimensions</span></div>
+        <div style="display:flex;gap:24px;align-items:flex-end;">
+          <div>
+            <div style="font-size:34px;font-weight:800;color:var(--dims-col);line-height:1;">36%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">T2B (6–7)</div>
+          </div>
+          <div>
+            <div style="font-size:22px;font-weight:700;color:rgba(91,139,212,0.65);line-height:1;">56%</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">T3B (5–7)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-title" style="margin-bottom:12px;">Full score distribution — Qualtrics (n=602)</div>
+    <canvas id="appealQualtricsChart" height="110"></canvas>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Mean appeal score — Ballpark (n≈42, scale 1–7)</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Based on direct 1–7 rating per respondent, monadic sequential</div>
+
+    <div style="margin-bottom:8px;">
+      <div class="appeal-row">
+        <div class="appeal-label"><span class="tag gradient">Gradient</span></div>
+        <div class="appeal-track">
+          <div class="appeal-fill gradient" style="width:63.6%">4.45 / 7</div>
+        </div>
+        <div class="appeal-score" style="color:var(--gradient-col)">mean 4.45</div>
+      </div>
+      <div class="appeal-row">
+        <div class="appeal-label"><span class="tag dims">Dimensions</span></div>
+        <div class="appeal-track">
+          <div class="appeal-fill dims" style="width:66.9%">4.68 / 7</div>
+        </div>
+        <div class="appeal-score" style="color:var(--dims-col)">mean 4.68</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="chart-title" style="margin-bottom:12px;">Score distribution — Gradient (Ballpark, n=42)</div>
+      <canvas id="appealGradientChart" height="80"></canvas>
+    </div>
+    <div style="margin-top:24px;">
+      <div class="chart-title" style="margin-bottom:12px;">Score distribution — Dimensions (Ballpark, n=41)</div>
+      <canvas id="appealDimsChart" height="80"></canvas>
+    </div>
+  </div>
+
+  <div class="narrative">
+    <p>Dimensions wins on appeal across both studies. In the Qualtrics study (n=602), Dimensions scores a T2B of <strong>36%</strong> (scores of 6 or 7) versus Gradient's <strong>31%</strong> — a 5-point gap. Notably, both cards reach an identical T3B of 56%, meaning the same proportion find each card appealing at the broader "good or better" threshold; the difference lies at the top end, where Dimensions pulls ahead. This pattern suggests Dimensions earns more <em>strong</em> enthusiasm, while Gradient and Dimensions are broadly equal in generating moderate appeal.</p>
+    <p>In Ballpark (n≈42), the mean appeal scores tell a consistent story: Dimensions at 4.68/7 versus Gradient at 4.45/7. Both sit comfortably above the midpoint — neither card is off-putting — but this difference should be read directionally given the small sample.</p>
+    <p>Across both studies, the back-of-card preference also favours the Dimensions back design (54% vs 46%, Qualtrics). The consistency of the Dimensions advantage across front preference, appeal scores, and back-of-card preference gives strong collective confidence in the signal.</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 4: INITIAL REACTIONS
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-eyebrow">04 — Initial Reactions</div>
+  <div class="section-title">First impressions</div>
+  <div class="section-intro">Open-ended themes from the Qualtrics study (n=602 per card). Responses were coded thematically. Each respondent could contribute to multiple themes.</div>
+
+  <div class="two-col">
+    <div class="chart-wrap" style="margin-bottom:0;">
+      <div class="chart-title"><span class="tag gradient">Gradient</span> &nbsp; First thoughts</div>
+      <table class="theme-table">
+        <thead>
+          <tr><th>Theme</th><th>%</th><th style="text-align:left;padding-left:12px;">Scale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="theme-name">Neutral / Indifferent</div></td>
+            <td class="theme-pct">40.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:100%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Colour comment</div><div class="theme-example">"I like the colors — very different from other cards"</div></td>
+            <td class="theme-pct">15.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:37.4%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Sleek / Modern / Premium</div><div class="theme-example">"Looks sleek, like it's made from futuristic material"</div></td>
+            <td class="theme-pct">11.5%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:28.7%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Different / Unique</div><div class="theme-example">"Looks different — caught my eye straight away"</div></td>
+            <td class="theme-pct">7.8%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:19.5%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Attractive / Appealing</div><div class="theme-example">"It's appealing — the design makes me want the card"</div></td>
+            <td class="theme-pct">7.6%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:19.1%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Simple / Clean</div><div class="theme-example">"Looks pretty simple — clean, no clutter"</div></td>
+            <td class="theme-pct">5.8%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:14.5%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Negative / Dislike</div><div class="theme-example">"Not proper — looks like an ID badge"</div></td>
+            <td class="theme-pct">3.2%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill" style="background:var(--warn);width:8%"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-wrap" style="margin-bottom:0;">
+      <div class="chart-title"><span class="tag dims">Dimensions</span> &nbsp; First thoughts</div>
+      <table class="theme-table">
+        <thead>
+          <tr><th>Theme</th><th>%</th><th style="text-align:left;padding-left:12px;">Scale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="theme-name">Neutral / Indifferent</div></td>
+            <td class="theme-pct">40.4%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:100%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Sleek / Modern / Premium</div><div class="theme-example">"Looks modern and sleek — lines feel like tech"</div></td>
+            <td class="theme-pct">13.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:32.1%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Colour comment</div><div class="theme-example">"The colour is different — not much else to say"</div></td>
+            <td class="theme-pct">11.8%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:29.2%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Attractive / Appealing</div><div class="theme-example">"I like it a lot — it gets me things I need"</div></td>
+            <td class="theme-pct">8.6%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:21.3%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Different / Unique</div><div class="theme-example">"It looks like another regular card, no different"</div></td>
+            <td class="theme-pct">5.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:12.4%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Lines / Pattern / Graphic</div><div class="theme-example">"I love the vertical card — the pattern could use work"</div></td>
+            <td class="theme-pct">4.3%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:10.7%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Negative / Dislike</div><div class="theme-example">"Too much information all bunched together"</div></td>
+            <td class="theme-pct">4.8%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill" style="background:var(--warn);width:11.9%"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="narrative">
+    <p><strong>Neutrality dominates first impressions for both designs</strong> — roughly 40% of respondents had neither a positive nor negative initial reaction. This is normal for financial product design where function matters more than aesthetics for most people, and provides a useful baseline: almost two-thirds of respondents do have some form of opinion, which is the segment worth designing for.</p>
+    <p>Gradient's strongest initial reaction beyond neutrality is colour — the warm chocolate tone stands out and generates commentary. Dimensions, by contrast, prompts more premium and sleek associations (13.0% vs 11.5%), and is slightly more likely to generate an attractive/appealing reaction (8.6% vs 7.6%). However, Dimensions also carries a marginally higher negative reaction rate (4.8% vs 3.2%), driven largely by feedback that its graphic pattern feels "busy" or "cluttered."</p>
+    <p>The pattern-specific commentary for Dimensions (4.3%) is notable — it surfaces uniquely and suggests the graphic element is memorable, cutting both ways. For Gradient, the defining reaction is the colour, which serves as the primary visual hook.</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 5: PERCEPTION SLIDERS
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-eyebrow">05 — Perception Sliders</div>
+  <div class="section-title">How each card is perceived across brand dimensions</div>
+  <div class="section-intro">Ballpark respondents rated each card on five 7-point semantic differential scales. Combined scores across both monadic arms (n=42 per card). Lower scores lean toward the left pole; higher scores toward the right.</div>
+
+  <div class="slider-chart">
+    <div style="display:flex;gap:24px;margin-bottom:32px;flex-wrap:wrap;">
+      <div class="legend-chip"><div class="legend-dot" style="background:var(--gradient-col)"></div> Gradient (mean score)</div>
+      <div class="legend-chip"><div class="legend-dot" style="background:var(--dims-col)"></div> Dimensions (mean score)</div>
+      <div style="margin-left:auto;font-size:12px;color:var(--muted);">Scale: 1–7 · midpoint = 4</div>
+    </div>
+
+    <!-- Helper: pct = (score - 1) / 6 × 100 -->
+    <!-- Gradient scores: 4.40, 2.81, 3.12, 2.36, 4.29 -->
+    <!-- Dims scores:     4.76, 2.59, 4.88, 3.12, 4.51 -->
+
+    <!-- Row 1: Feminine – Masculine (G=4.40=56.7%, D=4.76=62.7%) -->
+    <div class="slider-row">
+      <div class="slider-pole-left">Feminine</div>
+      <div class="slider-track-wrap">
+        <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:18px;">Feminine – Masculine</div>
+        <div class="slider-track">
+          <div class="slider-ticks"><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div></div>
+          <div class="slider-mid"></div>
+          <div class="slider-markers">
+            <!-- G marker -->
+            <div class="slider-label gradient" style="left:56.7%">4.40</div>
+            <div class="slider-marker gradient" style="left:56.7%;top:50%;transform:translate(-50%,-50%)"></div>
+            <!-- D marker -->
+            <div class="slider-label dims" style="left:62.7%">4.76</div>
+            <div class="slider-marker dims" style="left:62.7%;top:50%;transform:translate(-50%,-50%)"></div>
+          </div>
+        </div>
+        <div class="slider-axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+      <div class="slider-pole-right">Masculine</div>
+    </div>
+
+    <!-- Row 2: Modern – Traditional (G=2.81=30.2%, D=2.59=26.5%) -->
+    <div class="slider-row">
+      <div class="slider-pole-left">Modern</div>
+      <div class="slider-track-wrap">
+        <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:18px;">Modern – Traditional</div>
+        <div class="slider-track">
+          <div class="slider-ticks"><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div></div>
+          <div class="slider-mid"></div>
+          <div class="slider-markers">
+            <div class="slider-label dims" style="left:26.5%">2.59</div>
+            <div class="slider-marker dims" style="left:26.5%;top:50%;transform:translate(-50%,-50%)"></div>
+            <div class="slider-label gradient" style="left:30.2%">2.81</div>
+            <div class="slider-marker gradient" style="left:30.2%;top:50%;transform:translate(-50%,-50%)"></div>
+          </div>
+        </div>
+        <div class="slider-axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+      <div class="slider-pole-right">Traditional</div>
+    </div>
+
+    <!-- Row 3: Subtle – Bold (G=3.12=35.3%, D=4.88=64.7%) -->
+    <div class="slider-row">
+      <div class="slider-pole-left">Subtle</div>
+      <div class="slider-track-wrap">
+        <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:18px;">Subtle – Bold</div>
+        <div class="slider-track">
+          <div class="slider-ticks"><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div></div>
+          <div class="slider-mid"></div>
+          <div class="slider-markers">
+            <div class="slider-label gradient" style="left:35.3%">3.12</div>
+            <div class="slider-marker gradient" style="left:35.3%;top:50%;transform:translate(-50%,-50%)"></div>
+            <div class="slider-label dims" style="left:64.7%">4.88</div>
+            <div class="slider-marker dims" style="left:64.7%;top:50%;transform:translate(-50%,-50%)"></div>
+          </div>
+        </div>
+        <div class="slider-axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+      <div class="slider-pole-right">Bold</div>
+    </div>
+
+    <!-- Row 4: Serious – Playful (G=2.36=22.7%, D=3.12=35.3%) -->
+    <div class="slider-row">
+      <div class="slider-pole-left">Serious</div>
+      <div class="slider-track-wrap">
+        <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:18px;">Serious – Playful</div>
+        <div class="slider-track">
+          <div class="slider-ticks"><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div></div>
+          <div class="slider-mid"></div>
+          <div class="slider-markers">
+            <div class="slider-label gradient" style="left:22.7%">2.36</div>
+            <div class="slider-marker gradient" style="left:22.7%;top:50%;transform:translate(-50%,-50%)"></div>
+            <div class="slider-label dims" style="left:35.3%">3.12</div>
+            <div class="slider-marker dims" style="left:35.3%;top:50%;transform:translate(-50%,-50%)"></div>
+          </div>
+        </div>
+        <div class="slider-axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+      <div class="slider-pole-right">Playful</div>
+    </div>
+
+    <!-- Row 5: Budget – Luxury (G=4.29=54.8%, D=4.51=58.5%) -->
+    <div class="slider-row">
+      <div class="slider-pole-left">Budget</div>
+      <div class="slider-track-wrap">
+        <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:18px;">Budget – Luxury</div>
+        <div class="slider-track">
+          <div class="slider-ticks"><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div><div class="slider-tick"></div></div>
+          <div class="slider-mid"></div>
+          <div class="slider-markers">
+            <div class="slider-label gradient" style="left:54.8%">4.29</div>
+            <div class="slider-marker gradient" style="left:54.8%;top:50%;transform:translate(-50%,-50%)"></div>
+            <div class="slider-label dims" style="left:58.5%">4.51</div>
+            <div class="slider-marker dims" style="left:58.5%;top:50%;transform:translate(-50%,-50%)"></div>
+          </div>
+        </div>
+        <div class="slider-axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      </div>
+      <div class="slider-pole-right">Luxury</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap" style="margin-top:20px;">
+    <div class="chart-title">Perception summary — mean scores across all 5 dimensions</div>
+    <canvas id="sliderRadar" height="280"></canvas>
+  </div>
+
+  <div class="narrative">
+    <p>The slider data reveals a clear and consistent picture. <strong>Both designs occupy similar brand territory</strong> — modern, leaning slightly serious, and nudging above the midpoint on luxury. The most meaningful differences are:</p>
+    <p><strong>Subtle vs Bold (largest gap):</strong> This is the defining dimension. Gradient scores 3.1 — it lands clearly on the subtle, understated side of the scale. Dimensions scores 4.9 — it crosses into bold territory. This single dimension likely explains a significant portion of the preference split: people who want a card that makes a visual statement choose Dimensions; those who prefer restraint are drawn to Gradient.</p>
+    <p><strong>Serious vs Playful:</strong> Both cards skew serious, which aligns well with a financial product. Dimensions is slightly more playful (3.1 vs 2.4), likely owing to its graphic pattern element. Gradient reads as the more austere of the two.</p>
+    <p><strong>Modern vs Traditional:</strong> Both designs read as strongly modern (below the midpoint of 4). Dimensions scores marginally more modern (2.59 vs 2.81). This is a strong signal — neither card risks feeling dated or conventional to US audiences.</p>
+    <p><strong>Budget vs Luxury:</strong> Both sit just above the midpoint, landing in light luxury territory. The scores are very close (4.29 vs 4.51), suggesting neither card polarises on perceived value. This is a healthy position for a flex card product aimed at the under-$70k income segment.</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 6: PROJECTIVE ARCHETYPES
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-eyebrow">06 — Projective Archetypes</div>
+  <div class="section-title">Who do people imagine has this card?</div>
+  <div class="section-intro">Qualtrics respondents were asked to picture and describe the person they imagine carrying each card. Responses were coded into nine archetypes (n=602 per card).</div>
+
+  <div class="two-col">
+    <div class="chart-wrap" style="margin-bottom:0;">
+      <div class="chart-title"><span class="tag gradient">Gradient</span> &nbsp; Who has this card?</div>
+      <table class="theme-table">
+        <thead>
+          <tr><th>Archetype</th><th>%</th><th style="text-align:left;padding-left:12px;">Scale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="theme-name">Everyday / Average person</div><div class="theme-example">"Someone who has their life together, regular job"</div></td>
+            <td class="theme-pct">58.1%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:100%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Professional / Business person</div><div class="theme-example">"A well-dressed general manager or CEO"</div></td>
+            <td class="theme-pct">15.1%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:26.0%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Tech-savvy / Modern</div><div class="theme-example">"Trendy people and fad chasers, into innovation"</div></td>
+            <td class="theme-pct">6.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:10.3%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Wealthy / High income</div><div class="theme-example">"A wealthy person who can spend freely"</div></td>
+            <td class="theme-pct">5.6%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:9.7%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Young / Trendy</div><div class="theme-example">"A young gentleman using it for work and personal"</div></td>
+            <td class="theme-pct">3.7%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:6.3%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Active / On-the-go</div><div class="theme-example">"On the go — no nonsense, what you see is what you get"</div></td>
+            <td class="theme-pct">2.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:3.4%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Status-conscious</div><div class="theme-example">"Someone worried about their status"</div></td>
+            <td class="theme-pct">1.3%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill gradient" style="width:2.3%"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-wrap" style="margin-bottom:0;">
+      <div class="chart-title"><span class="tag dims">Dimensions</span> &nbsp; Who has this card?</div>
+      <table class="theme-table">
+        <thead>
+          <tr><th>Archetype</th><th>%</th><th style="text-align:left;padding-left:12px;">Scale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="theme-name">Everyday / Average person</div><div class="theme-example">"Anyone could have this card — an everyday person"</div></td>
+            <td class="theme-pct">56.6%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:100%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Professional / Business person</div><div class="theme-example">"An executive business person going to purchase apparel"</div></td>
+            <td class="theme-pct">16.4%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:29.0%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Young / Trendy</div><div class="theme-example">"This is very amazing and unique — very cool"</div></td>
+            <td class="theme-pct">5.3%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:9.4%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Tech-savvy / Modern</div><div class="theme-example">"Someone who wants to present themselves as modern"</div></td>
+            <td class="theme-pct">5.0%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:8.8%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Wealthy / High income</div><div class="theme-example">"Rich person with 3 kids, goes to a really good school"</div></td>
+            <td class="theme-pct">4.5%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:7.9%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Status-conscious</div><div class="theme-example">"Myself — for spending, luxury, and having fun"</div></td>
+            <td class="theme-pct">2.5%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:4.4%"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><div class="theme-name">Active / On-the-go</div><div class="theme-example">"Practical, busy, value-focused — managing everyday spending"</div></td>
+            <td class="theme-pct">2.1%</td>
+            <td><div class="theme-bar-wrap"><div class="theme-bar-track"><div class="theme-bar-fill dims" style="width:3.7%"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-wrap" style="margin-top:16px;">
+    <div class="chart-title">Archetype comparison — Gradient vs Dimensions (top 5)</div>
+    <canvas id="archetypeChart" height="200"></canvas>
+  </div>
+
+  <div class="narrative">
+    <p>The projective archetype data tells a remarkably consistent story across both designs. <strong>The dominant imagined user for both cards is an everyday, ordinary working person</strong> — someone relatable and grounded rather than aspirational or elite. This holds at 58.1% for Gradient and 56.6% for Dimensions. This is an encouraging signal: the card does not alienate people by projecting an exclusive or unobtainable lifestyle.</p>
+    <p>The second most common archetype — a professional or business person — is slightly stronger for Dimensions (16.4% vs 15.1%). The Gradient's third strongest archetype is tech-savvy/modern (6.0%), while for Dimensions it is young/trendy (5.3%). This suggests Gradient carries a subtle innovation signal, while Dimensions leans slightly younger in its imagined user — though neither difference is large enough to be decisive.</p>
+    <p>One useful note for brand strategy: neither card generates strong associations with wealthy or high-income users at scale (both around 4–6%). This is consistent with the slider data showing both cards sitting only lightly above the midpoint on Budget–Luxury. The designs communicate accessible aspiration rather than exclusivity — which may be exactly right for Cleo's positioning, but is worth considering in the context of the Flex Card's market ambitions.</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<div class="report-footer">
+  Cleo Flex Card Design Research · Cumulative Analysis · May 2026<br>
+  Ballpark n=42 (monadic sequential, qualitative) · Qualtrics n=602 (preference at scale) · Combined n=644<br>
+  US respondents, 18–50, income &lt;$70k, mixed gender · Unmoderated surveys
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     CHARTS (JS)
+═══════════════════════════════════════════════ -->
+<script>
+const GRADIENT_COL = '#C97B3E';
+const DIMS_COL = '#5B8BD4';
+const MUTED = '#8A8A9A';
+const SURFACE2 = '#1E1E23';
+const TEXT = '#F0F0F5';
+
+Chart.defaults.color = MUTED;
+Chart.defaults.borderColor = '#2A2A32';
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+// ─── Appeal distribution – Qualtrics (grouped) ───
+const ctxQ = document.getElementById('appealQualtricsChart').getContext('2d');
+new Chart(ctxQ, {
+  type: 'bar',
+  data: {
+    labels: ['1\nNot at all', '2', '3', '4', '5', '6', '7\nExtremely'],
+    datasets: [
+      {
+        label: 'Gradient',
+        data: [7, 2, 9, 25, 25, 13, 18],
+        backgroundColor: GRADIENT_COL,
+        borderRadius: 4,
+        borderSkipped: false,
+      },
+      {
+        label: 'Dimensions',
+        data: [10, 5, 6, 23, 20, 14, 22],
+        backgroundColor: DIMS_COL,
+        borderRadius: 4,
+        borderSkipped: false,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: TEXT, padding: 20, font: { size: 13 }, boxWidth: 14, boxHeight: 14, borderRadius: 3 }
+      },
+      tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.raw}%` } }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: MUTED, font: { size: 12 } } },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { color: MUTED, font: { size: 12 }, callback: (v) => v + '%' },
+        title: { display: true, text: '% of respondents', color: MUTED, font: { size: 11 } }
+      }
+    }
+  }
+});
+
+// ─── Appeal distribution – Gradient ───
+const ctx1 = document.getElementById('appealGradientChart').getContext('2d');
+new Chart(ctx1, {
+  type: 'bar',
+  data: {
+    labels: ['1', '2', '3', '4', '5', '6', '7'],
+    datasets: [{
+      label: 'Gradient',
+      data: [2, 4, 6, 8, 11, 5, 6],
+      backgroundColor: GRADIENT_COL,
+      borderRadius: 4,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: (c) => ` ${c.raw} respondents` } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: MUTED, font: { size: 12 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: MUTED, stepSize: 2, font: { size: 12 } }, title: { display: true, text: 'n respondents', color: MUTED, font: { size: 11 } } }
+    }
+  }
+});
+
+// ─── Appeal distribution – Dimensions ───
+const ctx2 = document.getElementById('appealDimsChart').getContext('2d');
+new Chart(ctx2, {
+  type: 'bar',
+  data: {
+    labels: ['1', '2', '3', '4', '5', '6', '7'],
+    datasets: [{
+      label: 'Dimensions',
+      data: [2, 2, 7, 5, 10, 10, 5],
+      backgroundColor: DIMS_COL,
+      borderRadius: 4,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: (c) => ` ${c.raw} respondents` } } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: MUTED, font: { size: 12 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: MUTED, stepSize: 2, font: { size: 12 } }, title: { display: true, text: 'n respondents', color: MUTED, font: { size: 11 } } }
+    }
+  }
+});
+
+// ─── Slider Radar ───
+const ctx3 = document.getElementById('sliderRadar').getContext('2d');
+new Chart(ctx3, {
+  type: 'radar',
+  data: {
+    labels: ['Feminine–Masculine', 'Modern–Traditional', 'Subtle–Bold', 'Serious–Playful', 'Budget–Luxury'],
+    datasets: [
+      {
+        label: 'Gradient',
+        data: [4.40, 2.81, 3.12, 2.36, 4.29],
+        borderColor: GRADIENT_COL,
+        backgroundColor: 'rgba(201,123,62,0.12)',
+        pointBackgroundColor: GRADIENT_COL,
+        pointRadius: 5,
+        borderWidth: 2,
+      },
+      {
+        label: 'Dimensions',
+        data: [4.76, 2.59, 4.88, 3.12, 4.51],
+        borderColor: DIMS_COL,
+        backgroundColor: 'rgba(91,139,212,0.12)',
+        pointBackgroundColor: DIMS_COL,
+        pointRadius: 5,
+        borderWidth: 2,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: TEXT, padding: 20, font: { size: 13 }, boxWidth: 14, boxHeight: 14, borderRadius: 3 }
+      },
+      tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.raw}` } }
+    },
+    scales: {
+      r: {
+        min: 1, max: 7,
+        ticks: { stepSize: 1, color: MUTED, backdropColor: 'transparent', font: { size: 11 } },
+        grid: { color: 'rgba(255,255,255,0.08)' },
+        angleLines: { color: 'rgba(255,255,255,0.08)' },
+        pointLabels: { color: TEXT, font: { size: 12 } }
+      }
+    }
+  }
+});
+
+// ─── Archetypes comparison ───
+const ctx4 = document.getElementById('archetypeChart').getContext('2d');
+new Chart(ctx4, {
+  type: 'bar',
+  data: {
+    labels: ['Everyday / Average', 'Professional / Business', 'Tech-savvy / Modern', 'Young / Trendy', 'Wealthy / High income'],
+    datasets: [
+      {
+        label: 'Gradient',
+        data: [58.1, 15.1, 6.0, 3.7, 5.6],
+        backgroundColor: GRADIENT_COL,
+        borderRadius: 4,
+        borderSkipped: false,
+      },
+      {
+        label: 'Dimensions',
+        data: [56.6, 16.4, 5.0, 5.3, 4.5],
+        backgroundColor: DIMS_COL,
+        borderRadius: 4,
+        borderSkipped: false,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    indexAxis: 'y',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: TEXT, padding: 20, font: { size: 13 }, boxWidth: 14, boxHeight: 14, borderRadius: 3 }
+      },
+      tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${c.raw}%` } }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { color: MUTED, font: { size: 12 }, callback: (v) => v + '%' },
+        title: { display: true, text: '% of respondents', color: MUTED, font: { size: 11 } }
+      },
+      y: { grid: { display: false }, ticks: { color: TEXT, font: { size: 13 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>
